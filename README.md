@@ -2,6 +2,13 @@
 
 A spicetify theme for [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors)
 
+> [!TIP]
+> bros i rly loved this project but i found some bugs and issues on it, so i fixed them
+
+![screenshot](screenshots/spotify-tonal-spot.jpg)
+
+*my spotify after "tonal spot" kde-material-you-color*
+
 ## Installation
 
 ```sh
