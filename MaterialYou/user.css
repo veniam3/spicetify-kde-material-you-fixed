@@ -600,6 +600,24 @@ a:not([data-encore-id]) {
     color: var(--spice-on-surface) !important;
 }
 
+/* Header sits on plain surface (its image gradients are killed above),
+   so the over-media white text vars must not leak into it. Track count /
+   duration are <Text semanticColor="textSubdued"> spans whose own colour
+   comes from --text-subdued, hence vars here + a direct rule below. */
+.main-entityHeader-container {
+    --text-base: var(--spice-on-surface);
+    --text-subdued: var(--spice-on-surface-variant);
+    --text-bright-accent: var(--spice-primary);
+    --essential-base: var(--spice-on-surface);
+    --essential-subdued: var(--spice-outline);
+    --essential-bright-accent: var(--spice-primary);
+}
+
+.main-entityHeader-metaDataTextSubdued,
+.main-entityHeader-metaDataTextSubdued * {
+    color: var(--spice-on-surface-variant) !important;
+}
+
 .main-entityHeader-metaDataText:not(:first-child):before,
 .kaKrvJHvp0Edrw3h:before {
     content: unset;
