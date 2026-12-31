@@ -95,33 +95,34 @@ Upstream relied on undefined --spice-sidebar for text -> broken contrast.
     --decorative-subdued: var(--spice-primary-dim);
 }
 
+/* Neutral tonal pair, not neon primary-container yellow */
 .encore-inverted-light-set,
 .encore-inverted-set {
-    --background-base: var(--spice-primary-container);
-    --background-highlight: var(--spice-primary-fixed);
-    --background-press: var(--spice-primary-fixed-dim);
-    --background-elevated-base: var(--spice-primary-container);
-    --background-elevated-highlight: var(--spice-primary-fixed);
-    --background-elevated-press: var(--spice-primary-fixed-dim);
-    --background-tinted-base: var(--spice-primary-container);
-    --background-tinted-highlight: var(--spice-primary-fixed);
-    --background-tinted-press: var(--spice-primary-fixed-dim);
-    --text-base: var(--spice-on-primary-container);
-    --text-subdued: var(--spice-on-primary-container);
-    --text-bright-accent: var(--spice-on-primary-container);
-    --text-negative: var(--spice-on-primary-container);
-    --text-warning: var(--spice-on-primary-container);
-    --text-positive: var(--spice-on-primary-container);
-    --text-announcement: var(--spice-on-primary-container);
-    --essential-base: var(--spice-on-primary-container);
-    --essential-subdued: var(--spice-on-primary-container);
-    --essential-bright-accent: var(--spice-on-primary-container);
-    --essential-negative: var(--spice-on-primary-container);
-    --essential-warning: var(--spice-on-primary-container);
-    --essential-positive: var(--spice-on-primary-container);
-    --essential-announcement: var(--spice-on-primary-container);
-    --decorative-base: var(--spice-on-primary-container);
-    --decorative-subdued: var(--spice-primary-fixed-dim);
+    --background-base: var(--spice-surface-container-highest);
+    --background-highlight: var(--spice-surface-variant);
+    --background-press: var(--spice-surface-container-high);
+    --background-elevated-base: var(--spice-surface-container-highest);
+    --background-elevated-highlight: var(--spice-surface-variant);
+    --background-elevated-press: var(--spice-surface-container-high);
+    --background-tinted-base: var(--spice-surface-container-highest);
+    --background-tinted-highlight: var(--spice-surface-variant);
+    --background-tinted-press: var(--spice-surface-container-high);
+    --text-base: var(--spice-on-surface);
+    --text-subdued: var(--spice-on-surface-variant);
+    --text-bright-accent: var(--spice-on-surface);
+    --text-negative: var(--spice-on-surface);
+    --text-warning: var(--spice-on-surface);
+    --text-positive: var(--spice-on-surface);
+    --text-announcement: var(--spice-on-surface);
+    --essential-base: var(--spice-on-surface);
+    --essential-subdued: var(--spice-on-surface-variant);
+    --essential-bright-accent: var(--spice-on-surface);
+    --essential-negative: var(--spice-on-surface);
+    --essential-warning: var(--spice-on-surface);
+    --essential-positive: var(--spice-on-surface);
+    --essential-announcement: var(--spice-on-surface);
+    --decorative-base: var(--spice-on-surface);
+    --decorative-subdued: var(--spice-surface-container-high);
 }
 
 .encore-inverted-dark-set {
@@ -205,23 +206,23 @@ Upstream relied on undefined --spice-sidebar for text -> broken contrast.
 }
 
 .encore-warning-set {
-    --background-base: var(--spice-custom-neutral-color);
-    --background-highlight: var(--spice-custom-neutral-color);
-    --background-press: var(--spice-custom-neutral-color);
-    --background-elevated-base: var(--spice-custom-neutral-color);
-    --background-elevated-highlight: var(--spice-custom-neutral-color);
-    --background-elevated-press: var(--spice-custom-neutral-color);
-    --background-tinted-base: var(--spice-custom-neutral-color);
-    --background-tinted-highlight: var(--spice-custom-neutral-color);
-    --background-tinted-press: var(--spice-custom-neutral-color);
-    --text-base: var(--spice-custom-neutral-on-color);
-    --text-subdued: var(--spice-custom-neutral-on-color);
-    --text-bright-accent: var(--spice-custom-neutral-on-color);
-    --essential-base: var(--spice-custom-neutral-on-color);
-    --essential-subdued: var(--spice-custom-neutral-on-color);
-    --essential-bright-accent: var(--spice-custom-neutral-on-color);
-    --decorative-base: var(--spice-custom-neutral-on-color);
-    --decorative-subdued: var(--spice-custom-neutral-on-color);
+    --background-base: var(--spice-custom-neutral-container);
+    --background-highlight: var(--spice-custom-neutral-container);
+    --background-press: var(--spice-custom-neutral-container);
+    --background-elevated-base: var(--spice-custom-neutral-container);
+    --background-elevated-highlight: var(--spice-custom-neutral-container);
+    --background-elevated-press: var(--spice-custom-neutral-container);
+    --background-tinted-base: var(--spice-custom-neutral-container);
+    --background-tinted-highlight: var(--spice-custom-neutral-container);
+    --background-tinted-press: var(--spice-custom-neutral-container);
+    --text-base: var(--spice-custom-neutral-on-container);
+    --text-subdued: var(--spice-custom-neutral-on-container);
+    --text-bright-accent: var(--spice-custom-neutral-on-container);
+    --essential-base: var(--spice-custom-neutral-on-container);
+    --essential-subdued: var(--spice-custom-neutral-on-container);
+    --essential-bright-accent: var(--spice-custom-neutral-on-container);
+    --decorative-base: var(--spice-custom-neutral-on-container);
+    --decorative-subdued: var(--spice-custom-neutral-on-container);
 }
 
 .encore-warning-subdued-set {
@@ -245,23 +246,23 @@ Upstream relied on undefined --spice-sidebar for text -> broken contrast.
 }
 
 .encore-announcement-set {
-    --background-base: var(--spice-custom-link-color);
-    --background-highlight: var(--spice-custom-link-color);
-    --background-press: var(--spice-custom-link-color);
-    --background-elevated-base: var(--spice-custom-link-color);
-    --background-elevated-highlight: var(--spice-custom-link-color);
-    --background-elevated-press: var(--spice-custom-link-color);
-    --background-tinted-base: var(--spice-custom-link-color);
-    --background-tinted-highlight: var(--spice-custom-link-color);
-    --background-tinted-press: var(--spice-custom-link-color);
-    --text-base: var(--spice-custom-link-on-color);
-    --text-subdued: var(--spice-custom-link-on-color);
-    --text-bright-accent: var(--spice-custom-link-on-color);
-    --essential-base: var(--spice-custom-link-on-color);
-    --essential-subdued: var(--spice-custom-link-on-color);
-    --essential-bright-accent: var(--spice-custom-link-on-color);
-    --decorative-base: var(--spice-custom-link-on-color);
-    --decorative-subdued: var(--spice-custom-link-on-color);
+    --background-base: var(--spice-custom-link-container);
+    --background-highlight: var(--spice-custom-link-container);
+    --background-press: var(--spice-custom-link-container);
+    --background-elevated-base: var(--spice-custom-link-container);
+    --background-elevated-highlight: var(--spice-custom-link-container);
+    --background-elevated-press: var(--spice-custom-link-container);
+    --background-tinted-base: var(--spice-custom-link-container);
+    --background-tinted-highlight: var(--spice-custom-link-container);
+    --background-tinted-press: var(--spice-custom-link-container);
+    --text-base: var(--spice-custom-link-on-container);
+    --text-subdued: var(--spice-custom-link-on-container);
+    --text-bright-accent: var(--spice-custom-link-on-container);
+    --essential-base: var(--spice-custom-link-on-container);
+    --essential-subdued: var(--spice-custom-link-on-container);
+    --essential-bright-accent: var(--spice-custom-link-on-container);
+    --decorative-base: var(--spice-custom-link-on-container);
+    --decorative-subdued: var(--spice-custom-link-on-container);
 }
 
 .encore-announcement-subdued-set {
@@ -284,24 +285,25 @@ Upstream relied on undefined --spice-sidebar for text -> broken contrast.
     --decorative-subdued: var(--spice-custom-link-on-container);
 }
 
+/* Muted secondary container, not neon primary-container yellow */
 .encore-positive-subdued-set {
-    --background-base: var(--spice-primary-container);
-    --background-highlight: var(--spice-primary-fixed);
-    --background-press: var(--spice-primary-fixed-dim);
-    --background-elevated-base: var(--spice-primary-container);
-    --background-elevated-highlight: var(--spice-primary-fixed);
-    --background-elevated-press: var(--spice-primary-fixed-dim);
-    --background-tinted-base: var(--spice-primary-container);
-    --background-tinted-highlight: var(--spice-primary-fixed);
-    --background-tinted-press: var(--spice-primary-fixed-dim);
-    --text-base: var(--spice-on-primary-container);
-    --text-subdued: var(--spice-on-primary-container);
-    --text-bright-accent: var(--spice-on-primary-container);
-    --essential-base: var(--spice-on-primary-container);
-    --essential-subdued: var(--spice-on-primary-container);
-    --essential-bright-accent: var(--spice-on-primary-container);
-    --decorative-base: var(--spice-on-primary-container);
-    --decorative-subdued: var(--spice-primary-fixed-dim);
+    --background-base: var(--spice-secondary-container);
+    --background-highlight: var(--spice-secondary-container);
+    --background-press: var(--spice-secondary-container);
+    --background-elevated-base: var(--spice-secondary-container);
+    --background-elevated-highlight: var(--spice-secondary-container);
+    --background-elevated-press: var(--spice-secondary-container);
+    --background-tinted-base: var(--spice-secondary-container);
+    --background-tinted-highlight: var(--spice-secondary-container);
+    --background-tinted-press: var(--spice-secondary-container);
+    --text-base: var(--spice-on-secondary-container);
+    --text-subdued: var(--spice-on-secondary-container);
+    --text-bright-accent: var(--spice-on-secondary-container);
+    --essential-base: var(--spice-on-secondary-container);
+    --essential-subdued: var(--spice-on-secondary-container);
+    --essential-bright-accent: var(--spice-on-secondary-container);
+    --decorative-base: var(--spice-on-secondary-container);
+    --decorative-subdued: var(--spice-secondary-container);
 }
 
 /* Over artwork controls must stay dark translucent with white content. */
@@ -492,32 +494,34 @@ Playlist track list
 
 /* currently playing */
 .main-trackList-trackListRow:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"]) {
-    background-color: var(--spice-primary-container);
+    /* Neutral elevated row, not neon primary-container yellow */
+    background-color: var(--spice-surface-container-highest);
 }
 
 /* currently playing text */
 .main-trackList-trackListRow:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"]) *,
 .main-trackList-trackListRow:focus-within:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"]) {
-    color: var(--spice-on-primary-container) !important;
-    --text-bright-accent: var(--spice-on-primary-container)
+    color: var(--spice-on-surface) !important;
+    --text-bright-accent: var(--spice-primary)
 }
 
 /* currently playing explicit label */
 .main-trackList-trackListRow:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"]) .x-explicit-label {
-    background-color: var(--spice-surface);
+    background-color: var(--spice-surface-variant);
 }
 
 /* currently playing explicit label text */
 .main-trackList-trackListRow:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"]) .x-explicit-label>span {
-    color: var(--spice-primary) !important;
+    color: var(--spice-on-surface-variant) !important;
 }
 
+/* Explicit badge: muted neutral like stock Spotify, not neon tertiary green */
 .main-trackList-trackListRow:not(:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"])) .x-explicit-label {
-    background-color: var(--spice-tertiary-container) !important;
+    background-color: var(--spice-surface-variant) !important;
 }
 
 .main-trackList-trackListRow:not(:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"])) .x-explicit-label>span {
-    color: var(--spice-on-tertiary-container) !important;
+    color: var(--spice-on-surface-variant) !important;
 }
 
 
@@ -533,9 +537,7 @@ Playlist track list
 
 /* song in playlist */
 
-.main-trackList-trackListRow:hover:not(:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"])) * {
-    color: var(--spice-primary) !important;
-}
+/* Hover keeps normal text colour; only the row background lifts */
 
 .main-trackList-trackListRow:not(:has(.main-trackList-rowMarker>img[src*="equaliser-animated-green.gif"])) * {
     color: var(--spice-on-surface) !important;
@@ -685,19 +687,19 @@ button[data-testid="control-button-playpause"] svg {
     color: var(--spice-on-surface);
 }
 
-/* Active filter chip uses the primary-container pair, not a bare tint */
+/* Active filter chip: muted surface-variant, not neon primary-container */
 .main-home-filterChipsContainer .main-home-filterChipsSectionActive {
-    color: var(--spice-on-primary-container) !important;
-    --text-base: var(--spice-on-primary-container);
-    --essential-base: var(--spice-on-primary-container);
+    color: var(--spice-on-surface) !important;
+    --text-base: var(--spice-on-surface);
+    --essential-base: var(--spice-on-surface);
 }
 
 /* scrolled home header */
 
 .main-home-filterChipsContainer>.main-home-filterChipsSectionActive {
-    background-color: var(--spice-surface);
+    background-color: var(--spice-surface-variant);
 }
 
 .main-home-filterChipsContainer>.main-home-filterChipsSectionActive::after {
-    background-color: var(--spice-surface);
+    background-color: var(--spice-surface-variant);
 }
