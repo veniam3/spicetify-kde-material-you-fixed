@@ -31,6 +31,36 @@ def export_custom_colors(
         export_scheme_colors(section, custom_colors.get(scheme_name, {}), prefix)
 
 
+# Spicetify keys Spotify's own CSS requires (--spice-sidebar, --spice-rgb-text,
+# ...). Derived from Material You roles so they stay in sync on every regen;
+# without them backgrounds/text resolve to black/transparent.
+SPICE_KEYS = {
+    "text": "on-surface",
+    "subtext": "on-surface-variant",
+    "main": "surface-container",
+    "main-elevated": "surface-container-high",
+    "sidebar": "surface-container-low",
+    "player": "surface",
+    "card": "surface-container",
+    "highlight": "surface-container-high",
+    "highlight-elevated": "surface-container-highest",
+    "selected-row": "surface-container-highest",
+    "button": "primary",
+    "button-active": "primary",
+    "button-disabled": "outline-variant",
+    "tab-active": "surface-variant",
+    "notification": "tertiary",
+    "notification-error": "error",
+    "misc": "outline",
+}
+
+
+def export_spice_keys(section: configparser.SectionProxy):
+    for spice_key, material_role in SPICE_KEYS.items():
+        if material_role in section:
+            section[spice_key] = section[material_role]
+
+
 def copy_section(source: configparser.SectionProxy, target: configparser.SectionProxy):
     target.clear()
     for role, color in source.items():
@@ -52,6 +82,9 @@ def export_theme(cfg: configparser.ConfigParser, colors: dict):
 
     export_scheme_colors(section=cfg["dark"], palette=colors["schemes"]["dark"])
     export_custom_colors(section=cfg["dark"], colors=colors, scheme_name="dark")
+
+    export_spice_keys(cfg["light"])
+    export_spice_keys(cfg["dark"])
 
     auto_scheme = "light" if light_mode else "dark"
     for role, color in cfg[auto_scheme].items():

@@ -10,40 +10,319 @@
     --background-base: var(--spice-surface);
     --background-elevated-base: var(--spice-surface-container-highest);
     --background-elevated-highlight: var(--spice-surface-container);
+    --background-elevated-press: var(--spice-surface-container-high);
     --background-highlight: var(--spice-surface-container-highest);
+    --background-press: var(--spice-surface-container-high);
     --background-tinted-base: var(--spice-surface-container-high);
+    --background-tinted-highlight: var(--spice-surface-container-highest);
+    --background-tinted-press: var(--spice-surface-variant);
 
     --currentColor: var(--spice-on-surface);
     --text-bright-accent: var(--spice-primary);
     --text-base: var(--spice-on-surface);
     --text-subdued: var(--spice-on-surface-variant);
+    --text-positive: var(--spice-tertiary);
+    --text-negative: var(--spice-error);
+    --text-warning: var(--spice-custom-neutral-color);
+    --text-announcement: var(--spice-custom-link-color);
+    --essential-base: var(--spice-on-surface);
     --essential-subdued: var(--spice-outline);
-    --spice-button: var(--spice-primary);
-    --spice-button-active: var(--spice-primary);
-    --spice-main: var(--spice-surface-container);
-    --spice-card: var(--spice-surface-container);
+    --essential-bright-accent: var(--spice-primary);
+    --essential-negative: var(--spice-error);
+    --essential-warning: var(--spice-custom-neutral-color);
+    --essential-positive: var(--spice-tertiary);
+    --essential-announcement: var(--spice-custom-link-color);
+    --decorative-base: var(--spice-on-surface);
+    --decorative-subdued: var(--spice-outline-variant);
+
+    /* Spicetify color keys Spotify's own CSS expects but MaterialYou
+       color.ini does not provide. Without these, var(--spice-sidebar)
+       etc. are unresolved -> black buttons / white-on-white text. */
     --spice-text: var(--spice-on-surface);
     --spice-subtext: var(--spice-on-surface-variant);
+    --spice-main: var(--spice-surface-container);
+    --spice-main-elevated: var(--spice-surface-container-high);
+    --spice-sidebar: var(--spice-surface-container-low);
+    --spice-player: var(--spice-surface);
+    --spice-card: var(--spice-surface-container);
+    --spice-highlight: var(--spice-surface-container-highest);
+    --spice-highlight-elevated: var(--spice-surface-container-highest);
+    --spice-selected-row: var(--spice-surface-container-highest);
+    --spice-button: var(--spice-primary);
+    --spice-button-active: var(--spice-primary);
+    --spice-button-disabled: var(--spice-outline-variant);
+    --spice-tab-active: var(--spice-surface-variant);
     --spice-notification: var(--spice-tertiary);
-
+    --spice-notification-error: var(--spice-error);
+    --spice-misc: var(--spice-outline);
 
     --chevrons-button-color: var(--spice-surface-container-high);
     --generic-tooltip-background-color: var(--spice-surface-container);
-
-    --essential-base: var(--spice-primary);
-    --essential-bright-accent: var(--spice-primary);
-    --text-positive: #1ed760;
-    --essential-negative: #ed2c3f;
-    --essential-warning: #ffa42b;
-    --essential-positive: #1ed760;
-    --essential-announcement: #1278f2;
-    --decorative-base: yellow;
-    --decorative-subdued: #292929;
     font-family: unset;
 }
 
+/*
+Encore sets: Spotify pairs these backgrounds with --text-base/--essential-*
+from the same set, so every set must define a matched on-* pair.
+Upstream relied on undefined --spice-sidebar for text -> broken contrast.
+*/
+.encore-bright-accent-set,
+.encore-positive-set {
+    --background-base: var(--spice-primary);
+    --background-highlight: var(--spice-primary-dim);
+    --background-press: var(--spice-secondary);
+    --background-elevated-base: var(--spice-primary);
+    --background-elevated-highlight: var(--spice-primary-dim);
+    --background-elevated-press: var(--spice-secondary);
+    --background-tinted-base: var(--spice-primary);
+    --background-tinted-highlight: var(--spice-primary-dim);
+    --background-tinted-press: var(--spice-secondary);
+    --text-base: var(--spice-on-primary);
+    --text-subdued: var(--spice-on-primary);
+    --text-bright-accent: var(--spice-on-primary);
+    --text-negative: var(--spice-on-primary);
+    --text-warning: var(--spice-on-primary);
+    --text-positive: var(--spice-on-primary);
+    --text-announcement: var(--spice-on-primary);
+    --essential-base: var(--spice-on-primary);
+    --essential-subdued: var(--spice-on-primary);
+    --essential-bright-accent: var(--spice-on-primary);
+    --essential-negative: var(--spice-on-primary);
+    --essential-warning: var(--spice-on-primary);
+    --essential-positive: var(--spice-on-primary);
+    --essential-announcement: var(--spice-on-primary);
+    --decorative-base: var(--spice-on-primary);
+    --decorative-subdued: var(--spice-primary-dim);
+}
+
+.encore-inverted-light-set,
+.encore-inverted-set {
+    --background-base: var(--spice-primary-container);
+    --background-highlight: var(--spice-primary-fixed);
+    --background-press: var(--spice-primary-fixed-dim);
+    --background-elevated-base: var(--spice-primary-container);
+    --background-elevated-highlight: var(--spice-primary-fixed);
+    --background-elevated-press: var(--spice-primary-fixed-dim);
+    --background-tinted-base: var(--spice-primary-container);
+    --background-tinted-highlight: var(--spice-primary-fixed);
+    --background-tinted-press: var(--spice-primary-fixed-dim);
+    --text-base: var(--spice-on-primary-container);
+    --text-subdued: var(--spice-on-primary-container);
+    --text-bright-accent: var(--spice-on-primary-container);
+    --text-negative: var(--spice-on-primary-container);
+    --text-warning: var(--spice-on-primary-container);
+    --text-positive: var(--spice-on-primary-container);
+    --text-announcement: var(--spice-on-primary-container);
+    --essential-base: var(--spice-on-primary-container);
+    --essential-subdued: var(--spice-on-primary-container);
+    --essential-bright-accent: var(--spice-on-primary-container);
+    --essential-negative: var(--spice-on-primary-container);
+    --essential-warning: var(--spice-on-primary-container);
+    --essential-positive: var(--spice-on-primary-container);
+    --essential-announcement: var(--spice-on-primary-container);
+    --decorative-base: var(--spice-on-primary-container);
+    --decorative-subdued: var(--spice-primary-fixed-dim);
+}
+
+.encore-inverted-dark-set {
+    --background-base: var(--spice-surface-container-lowest);
+    --background-highlight: var(--spice-surface-container-low);
+    --background-press: var(--spice-surface-container);
+    --background-elevated-base: var(--spice-surface-container-lowest);
+    --background-elevated-highlight: var(--spice-surface-container-low);
+    --background-elevated-press: var(--spice-surface-container);
+    --background-tinted-base: var(--spice-surface-container-lowest);
+    --background-tinted-highlight: var(--spice-surface-container-low);
+    --background-tinted-press: var(--spice-surface-container);
+    --text-base: var(--spice-on-surface);
+    --text-subdued: var(--spice-on-surface-variant);
+    --text-bright-accent: var(--spice-primary);
+    --essential-base: var(--spice-on-surface);
+    --essential-subdued: var(--spice-outline);
+    --essential-bright-accent: var(--spice-primary);
+    --decorative-base: var(--spice-on-surface);
+    --decorative-subdued: var(--spice-surface-container-high);
+}
+
+.encore-muted-accent-set {
+    --background-base: var(--spice-surface-variant);
+    --background-highlight: var(--spice-surface-container-highest);
+    --background-press: var(--spice-surface-container-high);
+    --background-elevated-base: var(--spice-surface-variant);
+    --background-elevated-highlight: var(--spice-surface-container-highest);
+    --background-elevated-press: var(--spice-surface-container-high);
+    --background-tinted-base: var(--spice-surface-variant);
+    --background-tinted-highlight: var(--spice-surface-container-highest);
+    --background-tinted-press: var(--spice-surface-container-high);
+    --text-base: var(--spice-on-surface-variant);
+    --text-subdued: var(--spice-on-surface-variant);
+    --text-bright-accent: var(--spice-on-surface-variant);
+    --essential-base: var(--spice-on-surface-variant);
+    --essential-subdued: var(--spice-outline);
+    --essential-bright-accent: var(--spice-on-surface-variant);
+    --decorative-base: var(--spice-on-surface-variant);
+    --decorative-subdued: var(--spice-surface-container-high);
+}
+
+.encore-negative-set {
+    --background-base: var(--spice-error);
+    --background-highlight: var(--spice-error-dim);
+    --background-press: var(--spice-error);
+    --background-elevated-base: var(--spice-error);
+    --background-elevated-highlight: var(--spice-error-dim);
+    --background-elevated-press: var(--spice-error);
+    --background-tinted-base: var(--spice-error);
+    --background-tinted-highlight: var(--spice-error-dim);
+    --background-tinted-press: var(--spice-error);
+    --text-base: var(--spice-on-error);
+    --text-subdued: var(--spice-on-error);
+    --text-bright-accent: var(--spice-on-error);
+    --essential-base: var(--spice-on-error);
+    --essential-subdued: var(--spice-on-error);
+    --essential-bright-accent: var(--spice-on-error);
+    --decorative-base: var(--spice-on-error);
+    --decorative-subdued: var(--spice-error-dim);
+}
+
+.encore-negative-subdued-set {
+    --background-base: var(--spice-error-container);
+    --background-highlight: var(--spice-error-container);
+    --background-press: var(--spice-error-container);
+    --background-elevated-base: var(--spice-error-container);
+    --background-elevated-highlight: var(--spice-error-container);
+    --background-elevated-press: var(--spice-error-container);
+    --background-tinted-base: var(--spice-error-container);
+    --background-tinted-highlight: var(--spice-error-container);
+    --background-tinted-press: var(--spice-error-container);
+    --text-base: var(--spice-on-error-container);
+    --text-subdued: var(--spice-on-error-container);
+    --text-bright-accent: var(--spice-on-error-container);
+    --essential-base: var(--spice-on-error-container);
+    --essential-subdued: var(--spice-on-error-container);
+    --essential-bright-accent: var(--spice-on-error-container);
+    --decorative-base: var(--spice-on-error-container);
+    --decorative-subdued: var(--spice-on-error-container);
+}
+
+.encore-warning-set {
+    --background-base: var(--spice-custom-neutral-color);
+    --background-highlight: var(--spice-custom-neutral-color);
+    --background-press: var(--spice-custom-neutral-color);
+    --background-elevated-base: var(--spice-custom-neutral-color);
+    --background-elevated-highlight: var(--spice-custom-neutral-color);
+    --background-elevated-press: var(--spice-custom-neutral-color);
+    --background-tinted-base: var(--spice-custom-neutral-color);
+    --background-tinted-highlight: var(--spice-custom-neutral-color);
+    --background-tinted-press: var(--spice-custom-neutral-color);
+    --text-base: var(--spice-custom-neutral-on-color);
+    --text-subdued: var(--spice-custom-neutral-on-color);
+    --text-bright-accent: var(--spice-custom-neutral-on-color);
+    --essential-base: var(--spice-custom-neutral-on-color);
+    --essential-subdued: var(--spice-custom-neutral-on-color);
+    --essential-bright-accent: var(--spice-custom-neutral-on-color);
+    --decorative-base: var(--spice-custom-neutral-on-color);
+    --decorative-subdued: var(--spice-custom-neutral-on-color);
+}
+
+.encore-warning-subdued-set {
+    --background-base: var(--spice-custom-neutral-container);
+    --background-highlight: var(--spice-custom-neutral-container);
+    --background-press: var(--spice-custom-neutral-container);
+    --background-elevated-base: var(--spice-custom-neutral-container);
+    --background-elevated-highlight: var(--spice-custom-neutral-container);
+    --background-elevated-press: var(--spice-custom-neutral-container);
+    --background-tinted-base: var(--spice-custom-neutral-container);
+    --background-tinted-highlight: var(--spice-custom-neutral-container);
+    --background-tinted-press: var(--spice-custom-neutral-container);
+    --text-base: var(--spice-custom-neutral-on-container);
+    --text-subdued: var(--spice-custom-neutral-on-container);
+    --text-bright-accent: var(--spice-custom-neutral-on-container);
+    --essential-base: var(--spice-custom-neutral-on-container);
+    --essential-subdued: var(--spice-custom-neutral-on-container);
+    --essential-bright-accent: var(--spice-custom-neutral-on-container);
+    --decorative-base: var(--spice-custom-neutral-on-container);
+    --decorative-subdued: var(--spice-custom-neutral-on-container);
+}
+
 .encore-announcement-set {
-    --background-base: var(--spice-surface-container-highest);
+    --background-base: var(--spice-custom-link-color);
+    --background-highlight: var(--spice-custom-link-color);
+    --background-press: var(--spice-custom-link-color);
+    --background-elevated-base: var(--spice-custom-link-color);
+    --background-elevated-highlight: var(--spice-custom-link-color);
+    --background-elevated-press: var(--spice-custom-link-color);
+    --background-tinted-base: var(--spice-custom-link-color);
+    --background-tinted-highlight: var(--spice-custom-link-color);
+    --background-tinted-press: var(--spice-custom-link-color);
+    --text-base: var(--spice-custom-link-on-color);
+    --text-subdued: var(--spice-custom-link-on-color);
+    --text-bright-accent: var(--spice-custom-link-on-color);
+    --essential-base: var(--spice-custom-link-on-color);
+    --essential-subdued: var(--spice-custom-link-on-color);
+    --essential-bright-accent: var(--spice-custom-link-on-color);
+    --decorative-base: var(--spice-custom-link-on-color);
+    --decorative-subdued: var(--spice-custom-link-on-color);
+}
+
+.encore-announcement-subdued-set {
+    --background-base: var(--spice-custom-link-container);
+    --background-highlight: var(--spice-custom-link-container);
+    --background-press: var(--spice-custom-link-container);
+    --background-elevated-base: var(--spice-custom-link-container);
+    --background-elevated-highlight: var(--spice-custom-link-container);
+    --background-elevated-press: var(--spice-custom-link-container);
+    --background-tinted-base: var(--spice-custom-link-container);
+    --background-tinted-highlight: var(--spice-custom-link-container);
+    --background-tinted-press: var(--spice-custom-link-container);
+    --text-base: var(--spice-custom-link-on-container);
+    --text-subdued: var(--spice-custom-link-on-container);
+    --text-bright-accent: var(--spice-custom-link-on-container);
+    --essential-base: var(--spice-custom-link-on-container);
+    --essential-subdued: var(--spice-custom-link-on-container);
+    --essential-bright-accent: var(--spice-custom-link-on-container);
+    --decorative-base: var(--spice-custom-link-on-container);
+    --decorative-subdued: var(--spice-custom-link-on-container);
+}
+
+.encore-positive-subdued-set {
+    --background-base: var(--spice-primary-container);
+    --background-highlight: var(--spice-primary-fixed);
+    --background-press: var(--spice-primary-fixed-dim);
+    --background-elevated-base: var(--spice-primary-container);
+    --background-elevated-highlight: var(--spice-primary-fixed);
+    --background-elevated-press: var(--spice-primary-fixed-dim);
+    --background-tinted-base: var(--spice-primary-container);
+    --background-tinted-highlight: var(--spice-primary-fixed);
+    --background-tinted-press: var(--spice-primary-fixed-dim);
+    --text-base: var(--spice-on-primary-container);
+    --text-subdued: var(--spice-on-primary-container);
+    --text-bright-accent: var(--spice-on-primary-container);
+    --essential-base: var(--spice-on-primary-container);
+    --essential-subdued: var(--spice-on-primary-container);
+    --essential-bright-accent: var(--spice-on-primary-container);
+    --decorative-base: var(--spice-on-primary-container);
+    --decorative-subdued: var(--spice-primary-fixed-dim);
+}
+
+/* Over artwork controls must stay dark translucent with white content. */
+.encore-over-media-set {
+    --background-base: rgba(0, 0, 0, 0.55);
+    --background-highlight: rgba(0, 0, 0, 0.65);
+    --background-press: rgba(0, 0, 0, 0.75);
+    --background-elevated-base: rgba(0, 0, 0, 0.55);
+    --background-elevated-highlight: rgba(0, 0, 0, 0.65);
+    --background-elevated-press: rgba(0, 0, 0, 0.75);
+    --background-tinted-base: rgba(0, 0, 0, 0.55);
+    --background-tinted-highlight: rgba(0, 0, 0, 0.65);
+    --background-tinted-press: rgba(0, 0, 0, 0.75);
+    --text-base: #ffffff;
+    --text-subdued: #ffffff;
+    --text-bright-accent: #ffffff;
+    --essential-base: #ffffff;
+    --essential-subdued: #ffffff;
+    --essential-bright-accent: #ffffff;
+    --decorative-base: #ffffff;
+    --decorative-subdued: rgba(0, 0, 0, 0.75);
 }
 
 /* .encore-inverted-light-set {
@@ -151,7 +430,7 @@ input:checked:hover:not([disabled], :active)~.x-toggle-indicatorWrapper {
 }
 
 input:checked~.x-toggle-indicatorWrapper .x-toggle-indicator {
-    background-color: var(--spice-surface);
+    background-color: var(--spice-on-primary);
 }
 
 input:hover:not([disabled], :active)~.x-toggle-indicatorWrapper {
@@ -397,8 +676,20 @@ button[data-testid="control-button-playpause"] span {
 }
 
 button[data-testid="control-button-playpause"] svg {
-    fill: var(--spice-surface) !important;
-    /* background-color: red; */
+    fill: var(--spice-on-primary) !important;
+}
+
+/* Search field: text must follow the tinted input background */
+.main-globalNav-searchInput,
+.main-globalNav-searchInput::placeholder {
+    color: var(--spice-on-surface);
+}
+
+/* Active filter chip uses the primary-container pair, not a bare tint */
+.main-home-filterChipsContainer .main-home-filterChipsSectionActive {
+    color: var(--spice-on-primary-container) !important;
+    --text-base: var(--spice-on-primary-container);
+    --essential-base: var(--spice-on-primary-container);
 }
 
 /* scrolled home header */
